@@ -28,11 +28,40 @@ consistent with countable additivity.
 
 ## Build
 
-Against Lean / Mathlib **v4.35.0**. `Vitali.lean` imports only `Mathlib` and
-declares namespace `LeanLab.Vitali` (drop it into any Lake project pinned to
-Mathlib v4.35.0, e.g. as `LeanLab/Vitali.lean` with the root importing it, and
-`lake build`). `vitali_check.py` is a small Python cross-check of the
-covering/sandwich arithmetic the proof rests on.
+Against Lean / Mathlib **v4.35.0**, with `git`, `curl` and `python3` on Linux
+or macOS (skip the first two lines if you already have
+[elan](https://github.com/leanprover/elan), the Lean toolchain manager):
+
+```sh
+curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y
+. "$HOME/.elan/env"
+git clone https://github.com/ADD-Attack/vitali-lean
+cd vitali-lean
+lake +leanprover/lean4:v4.35.0 init Vitali math-lax
+lake exe cache get
+lake build
+python3 vitali_check.py
+```
+
+The repository ships no Lake project files, so `lake init` creates them around
+the existing `Vitali.lean`, pinned to v4.35.0 (plus a sample CI workflow you
+can ignore), and downloads Mathlib's prebuilt cache (`.lake` grows to about
+7 GiB). `lake exe cache get` fetches whatever an interrupted download left out,
+so `lake build` compiles only `Vitali.lean`. After an expected warning about
+the module system, it prints the `#print axioms` results:
+
+```text
+info: Vitali.lean:135:0: 'LeanLab.Vitali.exists_not_measurableSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vitali.lean:136:0: 'LeanLab.Vitali.not_nullMeasurableSet_vitaliSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (9048 jobs).
+```
+
+`vitali_check.py` is a small Python cross-check of the covering/sandwich
+arithmetic the proof rests on; its last line is `ALL OK`.
+
+`Vitali.lean` imports only `Mathlib` and declares namespace `LeanLab.Vitali`,
+so you can also drop it into any Lake project pinned to Mathlib v4.35.0, e.g.
+as `LeanLab/Vitali.lean` with the root importing it.
 
 ## Credit
 
