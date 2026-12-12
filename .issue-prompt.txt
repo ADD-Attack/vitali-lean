@@ -1,0 +1,4 @@
+Fix GitHub issue https://github.com/ADD-Attack/vitali-lean/issues/1 in this repository.
+Use the issue-to-pr skill phases 1-6 ONLY: parse, fetch details, analyze, implement, verify with the repository's own test suite.
+STOP after verification. Do NOT git push. Do NOT open a pull request or comment on GitHub.
+When done, print a summary: root cause, files changed, test commands run and their results.
